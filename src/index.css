@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --sp-bg: #0B1A2E;
+  --sp-bg-deep: #071322;
+  --sp-surface: #132741;
+  --sp-surface-hover: #183252;
+  --sp-accent: #14B8A6;
+  --sp-accent-cyan: #22D3EE;
+  --sp-amber: #F5B942;
+  --sp-text-primary: #F1F5F9;
+  --sp-text-secondary: #94A3B8;
+  --sp-border: #1E3A5F;
+  --sp-radius-card: 16px;
+  --sp-radius-control: 10px;
+}
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-sp-bg: #0B1A2E;
+  --color-sp-deep: #071322;
+  --color-sp-surface: #132741;
+  --color-sp-surface-hover: #183252;
+  --color-sp-accent: #14B8A6;
+  --color-sp-cyan: #22D3EE;
+  --color-sp-amber: #F5B942;
+  --color-sp-text: #F1F5F9;
+  --color-sp-muted: #94A3B8;
+  --color-sp-border: #1E3A5F;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    background-color: var(--sp-bg);
+    color: var(--sp-text-primary);
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: var(--sp-bg);
+    color: var(--sp-text-primary);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--sp-accent);
+    outline-offset: 2px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* SkillPilot Cockpit Surface & Card System */
+.sp-card {
+  background-color: var(--sp-surface);
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius-card);
+  box-shadow: 0 12px 30px -18px rgba(3, 10, 24, 0.78);
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    background-color 240ms ease;
+}
+
+.sp-card-hover {
+  background-color: var(--sp-surface);
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius-card);
+  box-shadow: 0 12px 30px -18px rgba(3, 10, 24, 0.78);
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    background-color 240ms ease;
+}
+
+.sp-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(20, 184, 166, 0.45);
+  box-shadow:
+    0 20px 36px -18px rgba(2, 8, 22, 0.9),
+    0 0 0 1px rgba(20, 184, 166, 0.14);
+}
+
+/* Subtle Flight-Path Cockpit Grid + Coordinate Dots */
+.sp-hero-grid {
+  background-color: var(--sp-bg);
+  background-image:
+    radial-gradient(rgba(34, 211, 238, 0.11) 1px, transparent 1px),
+    linear-gradient(to right, rgba(20, 184, 166, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 184, 166, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px, 56px 56px, 56px 56px;
+}
+
+/* Primary & Secondary Button Primitives (10px radius, WCAG AAA contrast on teal-cyan gradient) */
+.sp-btn-primary {
+  background-image: linear-gradient(135deg, var(--sp-accent) 0%, var(--sp-accent-cyan) 100%);
+  color: #061A26;
+  border-radius: var(--sp-radius-control);
+  font-weight: 700;
+  box-shadow: 0 10px 24px -12px rgba(20, 184, 166, 0.65);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.sp-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -10px rgba(34, 211, 238, 0.55);
+}
+
+.sp-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.sp-btn-secondary {
+  background-color: rgba(19, 39, 65, 0.72);
+  color: var(--sp-text-primary);
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius-control);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sp-btn-secondary:hover:not(:disabled) {
+  background-color: var(--sp-surface-hover);
+  border-color: rgba(20, 184, 166, 0.55);
+  color: #FFFFFF;
+}
+
+/* Form Control Primitive (10px radius, Teal focus ring) */
+.sp-input {
+  background-color: var(--sp-bg);
+  color: var(--sp-text-primary);
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius-control);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.sp-input::placeholder {
+  color: #64748B;
+}
+
+.sp-input:focus {
+  outline: none;
+  border-color: var(--sp-accent);
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.28);
+}
+
+/* Cockpit Workspace Ambient Canvas */
+.agent-canvas-bg {
+  background-color: var(--sp-bg);
+  background-image:
+    radial-gradient(60% 44% at 16% 0%, rgba(20, 184, 166, 0.11), transparent 68%),
+    radial-gradient(48% 38% at 86% 6%, rgba(34, 211, 238, 0.08), transparent 65%);
+}
+
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.circuit-current-flow {
+  stroke-dasharray: 6 6;
+  animation: flowDash 0.85s linear infinite;
+}
+
+@keyframes mascotBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+.mascot-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascotBlink 4.8s ease-in-out infinite;
+}
+
+@keyframes spPageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sp-page-transition {
+  animation: spPageFadeIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media print {
+  html, body {
+    background-color: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .circuit-current-flow,
+  .mascot-eye-blink,
+  .sp-page-transition {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

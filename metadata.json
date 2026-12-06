@@ -1,0 +1,6 @@
+{
+  "name": "SkillPilot AI",
+  "description": "Your Personal AI Career Coach — discover your actual abilities, benchmark them against industry requirements, pinpoint three-way skill gaps, and build targeted practical projects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
