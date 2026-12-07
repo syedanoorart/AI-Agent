@@ -1593,12 +1593,18 @@ router.post('/project/evaluate', async (req: Request, res: Response) => {
     const identity = await resolveAuthenticatedStudent(req);
     let session = await loadAgentSession(identity.studentId, identity.userId, identity.accessToken);
     const persistedProfile = session.studentIntelligence.profile;
-    const effectiveProfile = {
+    const rawEffectiveProfile = {
       ...(persistedProfile ?? {}),
       ...(parsed.data.engineeringBranch ? { engineeringBranch: parsed.data.engineeringBranch } : {}),
       ...(parsed.data.customBranchName ? { customBranchName: parsed.data.customBranchName } : {}),
     };
-    const branchId = resolveEffectiveBranchFromProfile(effectiveProfile);
+    const branchId = resolveEffectiveBranchFromProfile(rawEffectiveProfile);
+    const effectiveProfile = {
+      ...rawEffectiveProfile,
+      ...(!rawEffectiveProfile.academicCategory && branchId && branchId !== 'other'
+        ? { academicCategory: 'engineering' as const }
+        : {}),
+    };
     const safeUrl = sanitizeHttpUrl(parsed.data.artifactUrl);
 
     const evaluation = await evaluateProjectSubmissionAgent({
